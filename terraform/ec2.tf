@@ -13,4 +13,14 @@ resource "aws_instance" "main" {
   tags = {
     Name = var.server_name
   }
+  user_data = <<-EOT
+  #cloud-config
+  users:
+    - name: ansible
+      groups: wheel
+      shell: /bin/bash
+      sudo: ALL=(ALL) NOPASSWD:ALL
+      ssh_authorized_keys:
+        - ${var.ansible_public_key}
+  EOT
 }

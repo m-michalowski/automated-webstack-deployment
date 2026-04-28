@@ -10,10 +10,14 @@ variable "aws_profile" {
   default     = null
 }
 
-variable "ssh_public_key_path" {
-  description = "Path to the public SSH key used for initial EC2 access."
+variable "bootstrap_public_key" {
+  description = "Public SSH key for initial ec2-user access"
   type        = string
-  default     = "~/.ssh/m-michalowski.pub"
+}
+
+variable "ansible_public_key" {
+  description = "Public SSH key for the ansible user"
+  type        = string
 }
 
 variable "my_ip_cidr" {
