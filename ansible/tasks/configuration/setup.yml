@@ -1,0 +1,10 @@
+---
+- name: 1. Update system dnf cache
+  ansible.builtin.dnf:
+    update_cache: true
+
+- name: 2. Install base packages
+  ansible.builtin.dnf:
+    name:
+      - git
+    state: present

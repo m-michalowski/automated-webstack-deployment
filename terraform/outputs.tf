@@ -12,3 +12,12 @@ output "ssh_command" {
   description = "SSH command for connecting to the EC2 instance."
   value       = "ssh ec2-user@${aws_instance.main.public_dns}"
 }
+
+resource "local_file" "inventory" {
+  content = templatefile("templates/inventory.tpl",
+    {
+      instance_public_ip = aws_instance.main.public_ip
+    }
+  )
+  filename = "../ansible/inventory.ini"
+}

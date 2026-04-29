@@ -18,3 +18,6 @@ crash.*.log
 *.env
 aws-credentials
 credentials
+
+# Generated Ansible inventory
+ansible/inventory.ini

@@ -1,0 +1,9 @@
+---
+- name: Basic EC2 setup
+  hosts: all
+  remote_user: ansible
+  become: true
+
+  tasks:
+    - import_tasks: tasks/configuration/setup.yml
+    - import_tasks: tasks/configuration/docker.yml
